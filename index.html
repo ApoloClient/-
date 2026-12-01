@@ -1,475 +1,335 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apolo — Elevate Your CS2 Experience</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автосервиз Старт и Гума</title>
+<meta name="description" content="Ремонт на стартери и алтернатори, смяна на гуми и джанти. Цени, работно време и запазване на час по телефона.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Идея: тъмен работилничен хедър и контакт, светли секции с цени като ценова дъска; сигнално оранжево за действие */
+:root {
+  --ink: #15191e;
+  --steel: #2a3139;
+  --paper: #eef0f2;
+  --card: #ffffff;
+  --line: #d3d8dd;
+  --accent: #ff6a13;
+  --accent-dark: #d4530a;
+  --muted: #5b6671;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .02em; line-height: 1.08; margin: 0; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+.stripes { height: 12px; background: repeating-linear-gradient(-45deg, var(--accent) 0 16px, var(--ink) 16px 32px); }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+/* Хедър */
+header.top { position: sticky; top: 0; z-index: 10; background: var(--ink); color: #fff; border-bottom: 3px solid var(--accent); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.45rem; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand span { color: var(--accent); }
+.brand svg { width: 30px; height: 30px; flex: none; }
+nav.menu { display: flex; gap: 22px; }
+nav.menu a { text-decoration: none; font-weight: 700; font-size: .95rem; color: #cfd6dd; }
+nav.menu a:hover { color: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--accent); color: #fff; font-family: var(--display); font-weight: 600; font-size: 1.1rem; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; padding: 12px 22px; border-radius: 4px; border: 0; cursor: pointer; transition: background .15s; }
+.btn:hover { background: var(--accent-dark); }
+.btn.ghost { background: transparent; border: 2px solid #fff; }
+.btn.ghost:hover { background: #fff; color: var(--ink); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn.small { padding: 8px 14px; font-size: 1rem; }
 
-    :root {
-      --bg: #070b14;
-      --card: rgba(18, 24, 38, 0.8);
-      --primary: #5b8cff;
-      --primary-light: #7aa3ff;
-      --accent: #00d4ff;
-      --text: #f5f7ff;
-      --muted: #b3bdd1;
-      --success: #27d980;
-      --border: rgba(255, 255, 255, 0.08);
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-    }
+/* Начало */
+.hero { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding-top: 56px; padding-bottom: 64px; }
+.kicker { display: inline-block; font-family: var(--display); letter-spacing: .12em; text-transform: uppercase; font-size: .95rem; color: var(--accent); margin-bottom: 14px; }
+.hero h1 { font-size: clamp(2.3rem, 6.2vw, 4.4rem); font-weight: 700; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { font-size: 1.15rem; color: #c3cbd3; max-width: 52ch; margin: 20px 0 28px; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 30px 0 0; padding: 0; list-style: none; color: #9ea9b4; font-weight: 700; font-size: .95rem; }
+.hero .facts li::before { content: "✓ "; color: var(--accent); }
+.wheel { width: 100%; max-width: 380px; justify-self: center; animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(91, 140, 255, 0.25), transparent 30%),
-        radial-gradient(circle at bottom right, rgba(0, 212, 255, 0.18), transparent 30%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+/* Секции */
+section { padding: 72px 0; }
+.eyebrow { font-family: var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-dark); font-size: .95rem; margin-bottom: 8px; }
+h2 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); font-weight: 700; }
+.sub { color: var(--muted); max-width: 60ch; margin: 12px 0 0; }
 
-    .background-glow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      overflow: hidden;
-    }
+/* Услуги и цени */
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+.board { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--accent); border-radius: 4px; padding: 26px 26px 18px; }
+.board header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.board header svg { width: 44px; height: 44px; flex: none; color: var(--accent); }
+.board h3 { font-size: 1.6rem; font-weight: 600; }
+.board p.desc { margin: 4px 0 14px; color: var(--muted); font-size: .98rem; }
+.board ul { list-style: none; margin: 0; padding: 0; }
+.board li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
+.board li .name { flex: 1; min-width: 0; }
+.board li .name small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.35; }
+.board li .dots { flex: 0 1 40px; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+.board li .price { font-family: var(--display); font-weight: 600; font-size: 1.3rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.board li .price small { font-family: var(--body); font-weight: 700; font-size: .78rem; color: var(--muted); margin-right: 4px; text-transform: lowercase; }
+.note { margin-top: 20px; color: var(--muted); font-size: .92rem; }
 
-    .background-glow::before,
-    .background-glow::after {
-      content: "";
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.25;
-    }
+/* Защо нас */
+.why { background: var(--steel); color: #fff; }
+.why h2 { color: #fff; }
+.why .eyebrow { color: var(--accent); }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+.why-item { border-left: 4px solid var(--accent); padding: 4px 0 4px 18px; }
+.why-item h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 6px; }
+.why-item p { margin: 0; color: #c3cbd3; font-size: .98rem; }
 
-    .background-glow::before {
-      background: #5b8cff;
-      top: -120px;
-      left: -100px;
-    }
+/* Работно време */
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; align-items: stretch; }
+.hours { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 26px; }
+.hours div { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 700; }
+.hours div:last-child { border-bottom: 0; }
+.hours div span:last-child { font-family: var(--display); font-size: 1.2rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.hours .closed span:last-child { color: var(--muted); }
+.hours .today { color: var(--accent-dark); }
+.where { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+.status { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; align-self: flex-start; padding: 6px 14px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); }
+.status::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--muted); }
+.status.open::before { background: #1f9d55; }
+.status.shut::before { background: #c0392b; }
+.where h3 { font-size: 1.4rem; font-weight: 600; }
+.where p { margin: 0; color: var(--muted); }
+.where strong { color: var(--ink); }
 
-    .background-glow::after {
-      background: #00d4ff;
-      bottom: -120px;
-      right: -100px;
-    }
+/* Контакт */
+.contact { background: var(--ink); color: #fff; text-align: center; padding: 72px 0 64px; }
+.contact .eyebrow { color: var(--accent); }
+.contact h2 { color: #fff; }
+.contact p { color: #c3cbd3; max-width: 52ch; margin: 14px auto 0; }
+.phone { display: inline-flex; align-items: center; gap: 16px; margin: 30px 0 8px; font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 8vw, 4.4rem); letter-spacing: .03em; color: #fff; text-decoration: none; background: var(--accent); padding: 10px 34px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.phone:hover { background: var(--accent-dark); }
+.phone svg { width: .8em; height: .8em; flex: none; }
+.contact .small { font-size: .95rem; color: #9ea9b4; margin-top: 6px; }
+footer { background: #0d1013; color: #7c8792; text-align: center; padding: 20px; font-size: .85rem; }
 
-    header {
-      width: 100%;
-      padding: 24px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 11, 20, 0.5);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      z-index: 999;
-    }
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: white;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 28px;
-      font-weight: 500;
-      transition: 0.3s ease;
-    }
-
-    nav a:hover {
-      color: white;
-    }
-
-    .hero {
-      width: 100%;
-      min-height: calc(100vh - 90px);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      align-items: center;
-      gap: 60px;
-      padding: 80px 8%;
-    }
-
-    .hero-text h1 {
-      font-size: clamp(3rem, 7vw, 5.5rem);
-      line-height: 1;
-      margin-bottom: 24px;
-      font-weight: 800;
-      letter-spacing: -2px;
-    }
-
-    .hero-text h1 span {
-      background: linear-gradient(135deg, var(--primary-light), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-text p {
-      color: var(--muted);
-      font-size: 1.1rem;
-      line-height: 1.8;
-      max-width: 600px;
-      margin-bottom: 32px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .btn {
-      padding: 15px 28px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: all 0.3s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: white;
-      box-shadow: 0 10px 30px rgba(91, 140, 255, 0.4);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(91, 140, 255, 0.55);
-    }
-
-    .btn-secondary {
-      border: 1px solid var(--border);
-      color: white;
-      background: rgba(255,255,255,0.04);
-      backdrop-filter: blur(10px);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255,255,255,0.08);
-      transform: translateY(-3px);
-    }
-
-    .hero-card {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(20px);
-      border-radius: 32px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(91,140,255,0.12), rgba(0,212,255,0.08));
-      z-index: 0;
-    }
-
-    .product-image {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      border-radius: 22px;
-      margin-bottom: 24px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(39, 217, 128, 0.15);
-      color: #7dffb7;
-      border: 1px solid rgba(39, 217, 128, 0.3);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-content h2 {
-      font-size: 2rem;
-      margin-bottom: 12px;
-    }
-
-    .card-content p {
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 30px;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .price {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .price small {
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .price strong {
-      font-size: 2.5rem;
-      color: white;
-      line-height: 1;
-    }
-
-    .price strong span {
-      font-size: 1rem;
-      color: var(--success);
-      margin-left: 6px;
-    }
-
-    .features {
-      padding: 40px 8% 100px;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .section-title h2 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      margin-bottom: 12px;
-    }
-
-    .section-title p {
-      color: var(--muted);
-      max-width: 700px;
-      margin: auto;
-      line-height: 1.7;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-    }
-
-    .feature-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      transition: 0.3s ease;
-      backdrop-filter: blur(12px);
-    }
-
-    .feature-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(91,140,255,0.4);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-    }
-
-    .feature-icon {
-      width: 54px;
-      height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      background: linear-gradient(135deg, rgba(91,140,255,0.18), rgba(0,212,255,0.18));
-      font-size: 1.4rem;
-    }
-
-    .feature-card h3 {
-      margin-bottom: 10px;
-      font-size: 1.2rem;
-    }
-
-    .feature-card p {
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 0.95rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px 8%;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      color: var(--muted);
-      background: rgba(255,255,255,0.02);
-    }
-
-    @media (max-width: 768px) {
-      header {
-        padding: 20px 6%;
-      }
-
-      nav {
-        display: none;
-      }
-
-      .hero,
-      .features {
-        padding-left: 6%;
-        padding-right: 6%;
-      }
-
-      .hero {
-        padding-top: 50px;
-      }
-
-      .hero-card {
-        padding: 22px;
-      }
-    }
-  </style>
+@media (max-width: 860px) {
+  nav.menu { display: none; }
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 48px; }
+  .wheel { max-width: 220px; order: -1; justify-self: start; }
+  .price-grid, .hours-grid, .why-grid { grid-template-columns: 1fr; }
+  section { padding: 52px 0; }
+}
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .brand { font-size: 1.15rem; }
+  .board { padding: 20px 18px 12px; }
+  .hours { padding: 6px 18px; }
+  .phone { padding: 10px 20px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
 </head>
 <body>
-  <div class="background-glow"></div>
 
-  <header>
-    <div class="logo">Apolo<span>.</span></div>
-
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#buy">Buy</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Автосервиз Старт и Гума">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#ff6a13" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#ff6a13"/><path d="M16 4v8M16 20v8M4 16h8M20 16h8" stroke="#fff" stroke-width="2.5"/></svg>
+      Старт <span>&amp;</span> Гума
+    </a>
+    <nav class="menu" aria-label="Навигация">
+      <a href="#uslugi">Услуги и цени</a>
+      <a href="#zashto">Защо при нас</a>
+      <a href="#vreme">Работно време</a>
+      <a href="#kontakt">Контакти</a>
     </nav>
-  </header>
+    <a class="btn small" href="tel:+359888123456">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      0888 123 456
+    </a>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="hero-text">
-      <h1>Dominate CS2 With <span>Apolo</span></h1>
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Автосервиз · Ремонт на стартери и алтернатори · Гуми и джанти</span>
+      <h1>Не пали? Не зарежда? <em>Оправяме го днес.</em></h1>
+      <p class="lead">Ремонтираме и сменяме стартери и алтернатори, монтираме гуми и джанти. Ясни цени, честен срок и гаранция на всяка свършена работа.</p>
+      <div class="actions">
+        <a class="btn" href="#kontakt" style="align-self:flex-start">Запазете час</a>
+        </a>
+        <a class="btn ghost" href="#uslugi">Вижте цените</a>
+      </div>
+      <ul class="facts">
+        <li>Диагностика на място</li>
+        <li>Гаранция на ремонтите</li>
+        <li>Без чакане при смяна на гуми</li>
+      </ul>
+    </div>
+    <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Джанта с гума">
+      <circle cx="200" cy="200" r="190" fill="#0d1013" stroke="#2a3139" stroke-width="4"/>
+      <circle cx="200" cy="200" r="190" fill="none" stroke="#2a3139" stroke-width="14" stroke-dasharray="6 10"/>
+      <circle cx="200" cy="200" r="140" fill="#aab3bc"/>
+      <circle cx="200" cy="200" r="124" fill="#15191e"/>
+      <g fill="#ff6a13" id="spokes">
+        <path id="spoke" d="M184 200 L176 80 Q200 66 224 80 L216 200 Z"/>
+        <use href="#spoke" transform="rotate(72 200 200)"/>
+        <use href="#spoke" transform="rotate(144 200 200)"/>
+        <use href="#spoke" transform="rotate(216 200 200)"/>
+        <use href="#spoke" transform="rotate(288 200 200)"/>
+      </g>
+      <circle cx="200" cy="200" r="38" fill="#aab3bc"/>
+      <circle cx="200" cy="200" r="14" fill="#15191e"/>
+      <g fill="#15191e">
+        <circle cx="200" cy="164" r="5"/><circle cx="234" cy="189" r="5"/><circle cx="221" cy="229" r="5"/><circle cx="179" cy="229" r="5"/><circle cx="166" cy="189" r="5"/>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="stripes" aria-hidden="true"></div>
 
-      <p>
-        Upgrade your gameplay with a sleek, high-performance solution designed for players who want faster reactions, smoother gameplay, and a more competitive edge.
-      </p>
+<main>
+  <section id="uslugi">
+    <div class="wrap">
+      <div class="eyebrow">Услуги и цени</div>
+      <h2>Ясни цени, без изненади</h2>
+      <p class="sub">Всяка цена включва труд. Резервни части се калкулират отделно след диагностика и се одобряват от вас преди ремонта.</p>
 
-      <div class="buttons">
-        <a href="#buy" class="btn btn-primary">Get Started</a>
-        <a href="#features" class="btn btn-secondary">Explore Features</a>
+      <div class="price-grid">
+        <article class="board">
+          <header>
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="15" width="26" height="18" rx="3"/><path d="M30 20h8v8h-8M38 18v12M4 24H0M42 24h6M14 15v-5h10v5"/><path d="M13 24l4-4v8l4-4" stroke-linecap="round"/></svg>
+            <h3>Стартери и алтернатори</h3>
+          </header>
+          <p class="desc">Колата не пали, трудно стартира или акумулаторът се разреждa? Започваме с проверка.</p>
+          <ul>
+            <li><span class="name">Диагностика на стартер и зарядна система<small>Измерване на акумулатор, стартер и алтернатор</small></span><span class="dots"></span><span class="price">15 €</span></li>
+            <li><span class="name">Ремонт на стартер<small>Четки, бендикс, реле, втулки</small></span><span class="dots"></span><span class="price"><small>от</small>40 €</span></li>
+            <li><span class="name">Ремонт на алтернатор<small>Токоизправител, регулатор, лагери, четки</small></span><span class="dots"></span><span class="price"><small>от</small>45 €</span></li>
+            <li><span class="name">Демонтаж и монтаж на стартер</span><span class="dots"></span><span class="price"><small>от</small>30 €</span></li>
+            <li><span class="name">Демонтаж и монтаж на алтернатор</span><span class="dots"></span><span class="price"><small>от</small>30 €</span></li>
+            <li><span class="name">Смяна на ремък и обтегач</span><span class="dots"></span><span class="price"><small>от</small>20 €</span></li>
+          </ul>
+        </article>
+
+        <article class="board">
+          <header>
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/><path d="M24 12v8.5M24 27.5V36M12 24h8.5M27.5 24H36"/></svg>
+            <h3>Гуми и джанти</h3>
+          </header>
+          <p class="desc">Сезонна смяна или спукана гума. Цената е за комплект от 4 броя, с баланс.</p>
+          <ul>
+            <li><span class="name">Смяна на гуми, до 16"<small>Демонтаж, монтаж и баланс, комплект 4 бр.</small></span><span class="dots"></span><span class="price">20 €</span></li>
+            <li><span class="name">Смяна на гуми, 17" – 18"</span><span class="dots"></span><span class="price">28 €</span></li>
+            <li><span class="name">Смяна на гуми, 19" – 20" и джипове</span><span class="dots"></span><span class="price">38 €</span></li>
+            <li><span class="name">Смяна на комплект джанти на автомобила<small>Сваляне и качване на колелата</small></span><span class="dots"></span><span class="price">10 €</span></li>
+            <li><span class="name">Баланс на колело</span><span class="dots"></span><span class="price">3 €</span></li>
+            <li><span class="name">Закърпване на гума</span><span class="dots"></span><span class="price">6 €</span></li>
+            <li><span class="name">Изправяне на огъната джанта</span><span class="dots"></span><span class="price"><small>от</small>25 €</span></li>
+			<li><span class="name">Реглаж преден и заден мост</span><span class="dots"></span><span class="price"><small>от</small>30 €</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">Цените са в евро, с включен ДДС. За по-големи или специфични автомобили цената се уточнява по телефона.</p>
+    </div>
+  </section>
+
+  <section class="why" id="zashto">
+    <div class="wrap">
+      <div class="eyebrow">Защо при нас</div>
+      <h2>Правим го веднъж и както трябва</h2>
+      <div class="why-grid">
+        <div class="why-item"><h3>Първо диагностика</h3><p>Не сменяме части на късмет. Измерваме и ви показваме какво точно не работи, преди да започнем.</p></div>
+        <div class="why-item"><h3>Бърз срок</h3><p>Повечето ремонти на стартери и алтернатори са готови в същия ден. Гумите се сменят докато чакате.</p></div>
+        <div class="why-item"><h3>Гаранция</h3><p>Даваме гаранция на всеки ремонт. Ако има проблем, връщате колата и го оправяме.</p></div>
       </div>
     </div>
+  </section>
 
-    <div class="hero-card">
-      <div class="badge">⚡ Optimized Performance</div>
-
-      <img
-        src="MenuIcon.png"
-        alt="Apolo Product"
-        class="product-image"
-      >
-
-      <div class="card-content">
-        <h2>Apolo Premium</h2>
-
-        <p>
-          Built with speed, simplicity, and reliability in mind. Experience a modern setup with smooth performance and an intuitive design.
-        </p>
-
-        <div class="price-row" id="pricing">
-          <div class="price">
-            <small>Starting at</small>
-            <strong>$2.99 <span>A month</span></strong>
-          </div>
-
-          <a href="#" class="btn btn-primary" id="buy">Buy Now</a>
+  <section id="vreme">
+    <div class="wrap">
+      <div class="eyebrow">Работно време</div>
+      <h2>Кога да ни намерите</h2>
+      <div class="hours-grid">
+        <div class="hours" id="hours">
+          <div data-day="1"><span>Понеделник</span><span>08:30 – 18:00</span></div>
+          <div data-day="2"><span>Вторник</span><span>08:30 – 18:00</span></div>
+          <div data-day="3"><span>Сряда</span><span>08:30 – 18:00</span></div>
+          <div data-day="4"><span>Четвъртък</span><span>08:30 – 18:00</span></div>
+          <div data-day="5"><span>Петък</span><span>08:30 – 18:00</span></div>
+          <div data-day="6"><span>Събота</span><span>09:00 – 14:00</span></div>
+          <div class="closed" data-day="0"><span>Неделя</span><span>Почивен ден</span></div>
+        </div>
+        <div class="where">
+          <span class="status" id="status">Работим от понеделник до събота</span>
+          <h3>Адрес</h3>
+          <p><strong>ул. Примерна 12</strong><br>[Град], до паркинга зад бензиностанцията</p>
+          <p>Удобно място за паркиране пред сервиза. За да не чакате, запазете час по телефона.</p>
+          <a class="btn" href="#kontakt" style="align-self:flex-start">Запазете час</a>
         </div>
       </div>
     </div>
   </section>
+</main>
 
-  <section class="features" id="features">
-    <div class="section-title">
-      <h2>Why Choose Apolo?</h2>
-      <p>
-        Designed with a premium modern interface and optimized experience to help players stay ahead with style and performance.
-      </p>
-    </div>
+<div class="stripes" aria-hidden="true"></div>
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="eyebrow">Запазете час</div>
+    <h2>Обадете се и си уговорете час</h2>
+    <p>Кажете марката и модела на колата и какъв е проблемът. Ще ви кажем ориентировъчна цена и свободен час, в който да дойдете.</p>
+    <a class="phone" href="tel:+359888123456" aria-label="Обадете се на 0888 123 456">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      0888 123 456
+    </a>
+    <div class="small">Пон – Пет 08:30 – 18:00 · Съб 09:00 – 14:00</div>
+  </div>
+</section>
+<footer>© Автосервиз Старт и Гума · ул. Примерна 12, [Град] · Примерен сайт с примерни цени и данни</footer>
 
-    <div class="feature-grid">
-      <div class="feature-card">
-        <div class="feature-icon">🚀</div>
-        <h3>Fast Performance</h3>
-        <p>
-          Lightweight and optimized for smooth gameplay without unnecessary clutter or distractions.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🎯</div>
-        <h3>Competitive Edge</h3>
-        <p>
-          Crafted for players who want consistency, responsiveness, and a cleaner overall experience.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🛡️</div>
-        <h3>Reliable Experience</h3>
-        <p>
-          Stable, polished, and easy to use with a modern design that looks professional.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">✨</div>
-        <h3>Premium UI</h3>
-        <p>
-          A futuristic visual style with gradients, glassmorphism, smooth animations, and responsive layouts.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    © 2026 Apolo. All rights reserved.
-  </footer>
+<script>
+(function () {
+  try {
+    var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Sofia", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    var get = function (t) { return parts.filter(function (p) { return p.type === t; })[0].value; };
+    var map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    var day = map[get("weekday")];
+    var mins = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+    var open = null;
+    if (day >= 1 && day <= 5) open = [510, 1080];
+    if (day === 6) open = [540, 840];
+    var row = document.querySelector('#hours [data-day="' + day + '"]');
+    if (row) row.classList.add("today");
+    var el = document.getElementById("status");
+    if (open && mins >= open[0] && mins < open[1]) {
+      el.textContent = "Отворено сега";
+      el.className = "status open";
+    } else {
+      el.textContent = "Затворено в момента";
+      el.className = "status shut";
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
-```
